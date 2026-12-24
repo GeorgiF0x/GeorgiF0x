@@ -1,6 +1,6 @@
-<a href="https://www.z-innova.com"><img src="./assets/header.svg" width="100%" alt="Georgi Aleksandrov, software developer. AI and automation. Founder of Z-Innova." /></a>
+<a href="https://www.z-innova.com"><img src="./assets/header.svg" width="100%" alt="Georgi Aleksandrov, software developer. AI, big data and automation. Founder of Z-Innova." /></a>
 
-I build web apps, mobile apps and automations that businesses use every day, from the first sketch to production.
+I work in AI and big data, and I build web apps, mobile apps and automations that businesses use every day, from the first sketch to production.
 
 ### What I'm building
 
