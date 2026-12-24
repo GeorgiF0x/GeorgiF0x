@@ -1,0 +1,38 @@
+name: Moons
+
+# Redraws the contribution moons once a day and stores them in the "output"
+# branch. Uses only the built-in token: no secrets and no outside services.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: moons
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Draw the moons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/moons.py /tmp/moons
+      - name: Publish to the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan output-new
+          git rm -rfq .
+          cp /tmp/moons/*.svg .
+          git add ./*.svg
+          git commit -qm "Update moons"
+          git push -f origin HEAD:output
