@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" role="img" aria-label="Georgi Aleksandrov, software developer. AI, big data and automation. Founder of Z-Innova.">
 <defs>
-<radialGradient id="c" cx="994" cy="220" r="330" gradientUnits="userSpaceOnUse"><stop offset=".40" stop-color="#9478ff" stop-opacity=".55"/><stop offset=".56" stop-color="#6a4be0" stop-opacity=".20"/><stop offset="1" stop-color="#6a4be0" stop-opacity="0"/></radialGradient>
+<linearGradient id="col" gradientUnits="userSpaceOnUse" x1="948.0" y1="50.0" x2="988.0" y2="390.0"><stop offset="0" stop-color="#ff3038"/><stop offset=".5" stop-color="#d0267f"/><stop offset="1" stop-color="#6a35ff"/></linearGradient><radialGradient id="mt" cx="984.0" cy="220" r="372.0" gradientUnits="userSpaceOnUse"><stop offset="0.3710" stop-color="#fff" stop-opacity="1.000"/><stop offset="0.3749" stop-color="#fff" stop-opacity="1.000"/><stop offset="0.3828" stop-color="#fff" stop-opacity="1.000"/><stop offset="0.3935" stop-color="#fff" stop-opacity="1.000"/><stop offset="0.4067" stop-color="#fff" stop-opacity="0.875"/><stop offset="0.4221" stop-color="#fff" stop-opacity="0.739"/><stop offset="0.4394" stop-color="#fff" stop-opacity="0.614"/><stop offset="0.4586" stop-color="#fff" stop-opacity="0.504"/><stop offset="0.4794" stop-color="#fff" stop-opacity="0.410"/><stop offset="0.5019" stop-color="#fff" stop-opacity="0.332"/><stop offset="0.5260" stop-color="#fff" stop-opacity="0.267"/><stop offset="0.5515" stop-color="#fff" stop-opacity="0.215"/><stop offset="0.5785" stop-color="#fff" stop-opacity="0.172"/><stop offset="0.6068" stop-color="#fff" stop-opacity="0.138"/><stop offset="0.6365" stop-color="#fff" stop-opacity="0.111"/><stop offset="0.6675" stop-color="#fff" stop-opacity="0.088"/><stop offset="0.6998" stop-color="#fff" stop-opacity="0.070"/><stop offset="0.7333" stop-color="#fff" stop-opacity="0.055"/><stop offset="0.7679" stop-color="#fff" stop-opacity="0.043"/><stop offset="0.8038" stop-color="#fff" stop-opacity="0.033"/><stop offset="0.8408" stop-color="#fff" stop-opacity="0.025"/><stop offset="0.8790" stop-color="#fff" stop-opacity="0.018"/><stop offset="0.9182" stop-color="#fff" stop-opacity="0.012"/><stop offset="0.9586" stop-color="#fff" stop-opacity="0.007"/><stop offset="1.0000" stop-color="#fff" stop-opacity="0.000"/></radialGradient><mask id="mtm" maskUnits="userSpaceOnUse" x="548" y="-200" width="840" height="840"><rect x="548" y="-200" width="840" height="840" fill="url(#mt)"/></mask>
 <clipPath id="k"><rect width="1280" height="440" rx="14"/></clipPath>
 <clipPath id="h"><rect class="w" x="962" y="0" width="200" height="440"/></clipPath>
 </defs>
@@ -19,7 +19,7 @@
 </style>
 <g clip-path="url(#k)">
 <rect width="1280" height="440" fill="#0b0b0d"/>
-<rect class="g" width="1280" height="440" fill="url(#c)"/>
+<g class="g"><rect x="548" y="-200" width="840" height="840" fill="url(#col)" mask="url(#mtm)"/></g>
 <circle cx="968" cy="220" r="148" fill="#0b0b0d"/>
 <g fill="#fff">
 <path class="r" d="M1118 220C1118 302.84 1050.84 370 968 370C885.16 370 818 302.84 818 220C818 137.16 885.16 70 968 70C1050.84 70 1118 137.16 1118 220ZM1104.61 220C1104.61 140.86 1040.45 76.7 961.3 76.7C882.16 76.7 818 140.86 818 220C818 299.14 882.16 363.3 961.3 363.3C1040.45 363.3 1104.61 299.14 1104.61 220Z"/>

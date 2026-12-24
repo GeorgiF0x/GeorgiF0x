@@ -12,8 +12,10 @@ QUERY = """query($login:String!){user(login:$login){contributionsCollection{
 contributionCalendar{totalContributions weeks{firstDay contributionDays{contributionCount}}}}}}"""
 
 THEMES = {
-    "dark": dict(lit="#f5f3ff", dark="#1d1b26", edge="#4a4560", text="#a9a9b2", strong="#f0f0f2"),
-    "light": dict(lit="#5a3fd0", dark="#eceaf4", edge="#bdb7d6", text="#55555e", strong="#111114"),
+    "dark": dict(lit="#ffffff", dark="#17171b", edge="#3a3a42", text="#a9a9b2", strong="#f0f0f2",
+                 glow=("#ff3038", "#d0267f", "#6a35ff")),
+    "light": dict(lit="#0b0b0d", dark="#f1f1f4", edge="#c9c9d1", text="#55555e", strong="#111114",
+                  glow=("#ff2a33", "#d81f86", "#6a35ff")),
 }
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -53,11 +55,24 @@ def phase(cx, cy, r, f):
             f"A{rx:.2f} {r} 0 0 {sweep} {cx} {cy - r}Z")
 
 
+def glow(c, r):
+    """Shared halo: red above, violet below, fading outwards from the rim."""
+    size = 31
+    colours = "".join(f'<stop offset="{o}" stop-color="{x}"/>' for o, x in zip((".15", ".5", ".85"), c["glow"]))
+    fade = "".join(f'<stop offset="{(r - 1 + (size - r + 1) * t) / size:.3f}" stop-color="#fff" '
+                   f'stop-opacity="{math.exp(-3 * t) * (1 - t):.3f}"/>' for t in (0, .15, .3, .5, .75, 1))
+    return (f'<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1">{colours}</linearGradient>'
+            f'<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{size}">{fade}</radialGradient>'
+            f'<mask id="m" maskUnits="userSpaceOnUse" x="-{size}" y="-{size}" width="{2 * size}" height="{2 * size}">'
+            f'<circle r="{size}" fill="url(#f)"/></mask>'
+            f'<circle id="g" r="{size}" fill="url(#c)" mask="url(#m)"/></defs>')
+
+
 def draw(total, weeks, c):
     weeks = weeks[-52:]
     top = max([n for _, n in weeks] + [1])
     cols, step, r = 26, 48, 17
-    out, prev = [], None
+    out, halos, prev = [], [], None
     for i, (day, n) in enumerate(weeks):
         x = 40 + (i % cols) * step
         y = 104 + (i // cols) * 84
@@ -68,13 +83,14 @@ def draw(total, weeks, c):
         f = 0 if n == 0 else max(.12, math.sqrt(n / top))
         out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["dark"]}" stroke="{c["edge"]}"/>')
         if f:
+            halos.append(f'<use href="#g" x="{x}" y="{y}" opacity="{min(1, .15 + f ** 1.5):.2f}"/>')
             out.append(f'<path d="{phase(x, y, r, f)}" fill="{c["lit"]}"/>')
     label = f"{total:,} contributions in the last year"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 224" role="img" aria-label="{label}, one moon per week" '
             f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
             f'<text x="23" y="30" fill="{c["strong"]}" font-size="23" font-weight="600">{label}</text>'
             f'<text x="1257" y="30" text-anchor="end" fill="{c["text"]}" font-size="19">One moon per week. The fuller, the busier.</text>'
-            + "".join(out) + "</svg>")
+            + glow(c, r) + "".join(halos) + "".join(out) + "</svg>")
 
 
 def main():
