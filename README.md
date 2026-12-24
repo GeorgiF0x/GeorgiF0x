@@ -5,8 +5,6 @@ I work in AI and big data, and I build web apps, mobile apps and automations tha
 ### What I'm building
 
 - **[Z-Innova](https://www.z-innova.com)**: my company. Practical RPA, applied AI and custom web software for SMEs.
-- **Estela**: transport software with a web app, an admin panel and a mobile app.
-- **InstaDeca**: transport platform for web and mobile.
 
 ### What I use
 
